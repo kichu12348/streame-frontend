@@ -1,10 +1,14 @@
 import { useParams, Link, useLocation } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import styles from "./Player.module.css";
-import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 import { useEffect, useState, useRef } from "react";
 import { API, type Movie, type Episode } from "../../api";
 import { HiArrowLeft, HiOutlineEmojiSad, HiChevronDown } from "react-icons/hi";
 import { FaPlay } from "react-icons/fa";
+
+const VideoPlayer = lazy(
+  () => import("../../components/VideoPlayer/VideoPlayer"),
+);
 
 export default function Player() {
   const { id } = useParams<{ id: string }>();
@@ -218,13 +222,17 @@ export default function Player() {
       <div className={styles.container}>
         {/* Player */}
         <div className={styles.playerSection}>
-          <VideoPlayer
-            src={videoSrc}
-            vidId={id}
-            poster={isMovie ? API.cover(movie.coverImage) : undefined}
-            tracks={subtitleTracks}
-            seriesId={!isMovie ? seriesId : undefined}
-          />
+          <Suspense
+            fallback={<div className={`skeleton ${styles.skeletonPlayer}`} />}
+          >
+            <VideoPlayer
+              src={videoSrc}
+              vidId={id}
+              poster={isMovie ? API.cover(movie.coverImage) : undefined}
+              tracks={subtitleTracks}
+              seriesId={!isMovie ? seriesId : undefined}
+            />
+          </Suspense>
         </div>
 
         {/* Info */}
