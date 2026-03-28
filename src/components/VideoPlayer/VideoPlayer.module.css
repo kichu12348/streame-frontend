@@ -1,0 +1,530 @@
+.playerContainer {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  border-radius: 16px;
+  overflow: visible; /* Changed from hidden to visible for ambient effect to bleed out */
+  position: relative;
+  font-family: "DM Sans", "Inter", system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.ambientCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: blur(60px);
+  opacity: 0.6;
+  z-index: -1;
+  transform: scale(1.02);
+  transition: opacity 0.5s ease;
+}
+
+.contentWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playerContainer.fullscreen .ambientCanvas {
+  display: none; /* Disable ambient in fullscreen */
+}
+
+.playerContainer.fullscreen {
+  max-width: 100%;
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.playerContainer.hideCursor {
+  cursor: none;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: inherit; /* inherit the 16px radius */
+}
+
+/* ── Controls Overlay ────────────────────────────────────────────── */
+.controlsOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.playerContainer.showControls .controlsOverlay {
+  opacity: 1;
+}
+
+.controlsOverlay > * {
+  pointer-events: auto;
+}
+
+/* ── Gradient scrim ──────────────────────────────────────────────── */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.35) 30%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+/* ── Visual Indicators ───────────────────────────────────────────── */
+.indicatorOverlay {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.indicatorOverlay.volume {
+  inset: 0;
+  animation: indicatorFade 3.8s forwards;
+}
+
+.indicatorOverlay.backward {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: radial-gradient(
+    circle at 40% center,
+    rgba(255, 255, 255, 0.15) 0%,
+    transparent 60%
+  );
+  animation: skipPulse 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.indicatorOverlay.forward {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 35%;
+  background: radial-gradient(
+    circle at 60% center,
+    rgba(255, 255, 255, 0.15) 0%,
+    transparent 60%
+  );
+  animation: skipPulse 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.volumeIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 24px;
+  border-radius: 24px;
+  color: #fff;
+  min-width: 160px;
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.volumeBarContainer {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.volumeBarFill {
+  height: 100%;
+  background: #fff;
+  border-radius: 3px;
+  transition: width 0.1s ease-out;
+}
+
+.skipIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes skipPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes indicatorFade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+/* ── Center Play Button ──────────────────────────────────────────── */
+.centerPlayButton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1.5px solid var(--surface-border-hover);
+  color: var(--text-primary);
+
+  border-radius: 50%;
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding-left: 5px;
+  outline: none;
+}
+
+.playerContainer.showControls.paused .centerPlayButton {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.playerContainer.showControls.paused .centerPlayButton:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ── Controls Bar ────────────────────────────────────────────────── */
+.controlsBar {
+  position: relative;
+  padding: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+
+/* ── Timeline ────────────────────────────────────────────────────── */
+.timelineContainer {
+  width: 100%;
+  height: 4px;
+  background: var(--surface-border);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  transition: height 0.18s ease;
+}
+
+.timelineContainer:hover,
+.timelineContainer.dragging {
+  height: 6px;
+}
+
+.timelineHoverProgress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.timelineProgress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.timelineProgress::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  width: 12px;
+  height: 12px;
+  background: var(--text-primary);
+  border-radius: 50%;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: var(--shadow-glow);
+}
+
+.timelineContainer:hover .timelineProgress::after,
+.timelineContainer.dragging .timelineProgress::after {
+  transform: translateY(-50%) scale(1);
+}
+
+.timelineTooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--surface-border);
+  color: var(--text-primary);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-card);
+  animation: tooltipFadeIn 0.2s ease;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ── Button Row ──────────────────────────────────────────────────── */
+.buttonRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leftControls,
+.rightControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Control Buttons ─────────────────────────────────────────────── */
+.controlButton {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  outline: none;
+  padding: 0;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    transform 0.15s;
+}
+
+.controlButton:hover {
+  color: var(--text-primary);
+  background: var(--surface-border-hover);
+  transform: scale(1.05);
+}
+
+.controlButton:active {
+  transform: scale(0.95);
+}
+
+/* ── Time Display ────────────────────────────────────────────────── */
+.timeDisplay {
+  color: var(--text-secondary);
+  font-size: 0.775rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.75px;
+  user-select: none;
+  padding: 0 6px;
+}
+
+/* ── Volume ──────────────────────────────────────────────────────── */
+.volumeContainer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.volumeSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0;
+  height: 3px;
+  background: var(--surface-border-hover);
+  border-radius: 3px;
+  outline: none;
+  transition:
+    width 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.22s ease;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.volumeContainer:hover .volumeSlider,
+.volumeSlider:focus,
+.volumeSlider:active {
+  width: 72px;
+  opacity: 1;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1px;
+  height: 3px;
+  box-shadow: -100vw 0 0 100vw var(--accent);
+}
+
+/* ── Menus Container ─────────────────────────────────────────────── */
+.menusContainer {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 160px;
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 10;
+  animation: menuSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Invisible bridge so hover doesn't drop when moving mouse from button to menu */
+.menusContainer::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+@keyframes menuSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.menuTitle {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 6px 10px 4px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 7px 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.menuItem:hover {
+  background: var(--surface-border-hover);
+  color: var(--text-primary);
+}
+
+.menuItem.active {
+  color: var(--accent);
+  background: var(--accent-subtle);
+  font-weight: 600;
+}
+
+.menuItem.active::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-right: 8px;
+  flex-shrink: 0;
+}

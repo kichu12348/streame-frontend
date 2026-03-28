@@ -1,0 +1,460 @@
+.page {
+  min-height: 100vh;
+}
+
+/* Top bar */
+.topBar {
+  padding: 1rem var(--page-padding);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--duration-fast),
+    background var(--duration-fast);
+}
+
+.backLink:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--page-padding) 4rem;
+  animation: fadeIn 0.6s var(--ease-out) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Player */
+.playerSection {
+  margin-bottom: 2rem;
+}
+
+/* Info Section */
+.infoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.infoMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.statusBadge {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.statusBadge[data-status="ready"] {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.statusBadge[data-status="processing"] {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--amber);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.statusBadge[data-status="pending"] {
+  background: rgba(139, 143, 163, 0.12);
+  color: var(--text-secondary);
+  border: 1px solid rgba(139, 143, 163, 0.2);
+}
+
+.metaTag {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--surface-border);
+}
+
+/* Track sections */
+.trackSection {
+  background: var(--bg-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--card-radius);
+  padding: 1.25rem;
+}
+
+.trackTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.trackList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.trackItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.trackItem:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--surface-border-hover);
+}
+
+.trackIcon {
+  font-size: 0.9rem;
+}
+
+.trackName {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Skeleton */
+.skeletonPlayer {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--card-radius);
+  margin-bottom: 2rem;
+}
+
+.skeletonTitle {
+  width: 300px;
+  height: 36px;
+  margin-bottom: 0.75rem;
+}
+
+.skeletonMeta {
+  width: 200px;
+  height: 24px;
+}
+
+/* Error state */
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.errorState h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.backBtn:hover {
+  transform: scale(1.05);
+}
+
+/* Season & Episodes */
+.seasonSection {
+  margin-top: 3rem;
+  animation: fadeIn 0.5s var(--ease-out) both;
+}
+
+.seasonTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.episodeGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Episode card */
+.episodeCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--card-radius);
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast),
+    transform var(--duration-fast) var(--ease-spring);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.episodeCard:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--surface-border-hover);
+  transform: translateX(4px);
+}
+
+.episodeCard.active {
+  background: var(--bg-glass-hover);
+  border-color: var(--accent);
+}
+
+.episodeCard.notReady {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.epNumber {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-subtle);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.epInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.epTitle {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.epStatus {
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.epStatus[data-status="ready"] {
+  color: var(--green);
+}
+.epStatus[data-status="processing"] {
+  color: var(--amber);
+}
+.epStatus[data-status="pending"] {
+  color: var(--text-tertiary);
+}
+
+.epPlay {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px var(--accent-glow);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity var(--duration-fast),
+    transform var(--duration-fast) var(--ease-spring);
+}
+
+.episodeCard:hover .epPlay,
+.episodeCard.active .epPlay {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Playing Animation */
+.playingAnim {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+
+.playingAnim span {
+  display: block;
+  width: 3px;
+  background-color: var(--accent);
+  border-radius: 1px;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.playingAnim span:nth-child(1) {
+  animation-delay: 0s;
+  height: 60%;
+}
+.playingAnim span:nth-child(2) {
+  animation-delay: 0.2s;
+  height: 100%;
+}
+.playingAnim span:nth-child(3) {
+  animation-delay: 0.4s;
+  height: 40%;
+}
+.playingAnim span:nth-child(4) {
+  animation-delay: 0.6s;
+  height: 80%;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.episodeCard.playing {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.08);
+  cursor: default;
+  pointer-events: none;
+}
+
+.seasonDropdownContainer {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Custom Dropdown */
+.customDropdown {
+  position: relative;
+}
+
+.dropdownToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--duration-fast);
+}
+
+.dropdownToggle:hover {
+  border-color: var(--accent);
+}
+
+.dropdownIcon {
+  transition: transform var(--duration-fast);
+}
+.dropdownIcon.open {
+  transform: rotate(180deg);
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 10;
+  min-width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.dropdownItem {
+  background: transparent;
+  border: none;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration-fast);
+  white-space: nowrap;
+}
+
+.dropdownItem:hover {
+  background: var(--bg-glass-hover);
+}
+
+.dropdownItem.activeItem {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--accent);
+  font-weight: 600;
+}
