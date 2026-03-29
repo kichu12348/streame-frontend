@@ -1,7 +1,7 @@
 .playerContainer {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background-color: #000;
+  background-color: transparent;
   border-radius: 16px;
   overflow: visible; /* Changed from hidden to visible for ambient effect to bleed out */
   position: relative;
